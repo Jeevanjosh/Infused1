@@ -1,4 +1,5 @@
 import os
+import gradio as gr
 from openai import OpenAI
 from dotenv import load_dotenv
 load_dotenv()
@@ -16,7 +17,21 @@ response = client.chat.completions.create(
     ],
 )
 
-print(response.choices[0].message.content)
+#print(response.choices[0].message.content)
 
-#for chunk in response:
-    #print(chunk.choices[0].delta.content or "", end="")
+#gr.Interface(
+#    fn=lambda: response.choices[0].message.content,
+#    inputs=[],
+#    outputs=gr.Markdown(),
+#    title="AI Travel Guide"
+#).launch()
+
+with gr.Blocks() as demo:
+    output = gr.Markdown()
+
+    gr.Button("Show Response").click(
+        fn=lambda: response.choices[0].message.content,
+        outputs=output
+    )
+
+demo.launch()
