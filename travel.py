@@ -9,11 +9,14 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="llama-3.3-70b-versatile",
+    model="openai/gpt-oss-120b",
     messages=[
         {"role": "system", "content":"You are a witty travel guide."},
         {"role": "user","content":"Suggest one thing to do in Mumbai."}
     ],
 )
 
-print(response)
+print(response.choices[0].message.content)
+
+#for chunk in response:
+    #print(chunk.choices[0].delta.content or "", end="")
